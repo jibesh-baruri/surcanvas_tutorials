@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log In to Fretboard Mastery - Access your dashboard and courses.">
+    <title>Log In | Fretboard Mastery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-body: #f8f9fa;
+            --bg-white: #ffffff;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --text-light: #666666;
+            --primary: #212529;
+            --primary-hover: #ffffff;
+            --accent: #495057;
+            --border: #e9ecef;
+            --container-width: 1500px;
+            --radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.2s ease-in-out;
+            --error-color: #dc3545;
+            --success-color: #28a745;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+            --bg-body: #121212;
+            --bg-white: #ffffff;
+            --bg-card: #1e1e1e;
+            --text-main: #f8f9fa;
+            --text-muted: #8a8a8a;
+            --primary: #121212;
+            --primary-hover: #ffffff;
+            --border: #343a40;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --transition: all 0.2s ease-in-out;
+            --meter-bg: #343a40;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.page-scale {
+  transform: scale(1.25);
+  transform-origin: top left;
+  width: 80%;
+}
+        
+        @media (max-width: 768px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: var(--primary-hover);
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+        .btn:hover {
+            background-color: var(--text-main);
+            color: var(--bg-body);
+            transform: translateY(-1px);
+        }
+        .btn:disabled {
+            background-color: var(--bg-card);
+            border-color: var(--bg-border);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+         header {
+        transition: transform 0.35s ease-in-out;
+        } 
+
+        header.hide {
+        transform: translateY(-100%);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .brand img {
+            height: 35px;
+            width: 25px;
+        }
+
+        .brand .brand-name-img {
+            width: 150px;
+            height: 132px;
+            object-fit: contain;
+        }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; color: var(--text-main); position: relative; }
+        .nav-links a:hover { color: var(--text-main); font-weight: 700; }
+        
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        .hamburger i {
+  transition: transform 0.35s ease, opacity 0.2s ease;
+}
+
+.hamburger.active i {
+  transform: rotate(90deg);
+}
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+            background-color: var(--bg-body);
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .intro-text h1 { font-size: 2.2rem; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .intro-text p { color: var(--text-light); }
+
+        .login-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main); font-size: 0.9rem; }
+        
+        .input-wrapper { position: relative; }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            padding-right: 40px;
+            background-color: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(33, 37, 41, 0.1);
+        }
+        .form-control.error { border-color: var(--error-color); }
+        
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .form-group.invalid .error-msg { display: block; }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        .toggle-password:hover { color: var(--text-main); }
+
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+          display: none;
+        }
+
+        input[type="password"]::-webkit-credentials-auto-fill-button {
+          display: none !important;
+        }
+
+        input[type="password"] {
+          appearance: none;
+        }
+
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+          -webkit-box-shadow: 0 0 0 1000px var(--bg-body) inset !important;
+          box-shadow: 0 0 0 1000px var(--bg-body) inset !important;
+          -webkit-text-fill-color: var(--text-main) !important;
+          transition: background-color 5000s ease-in-out 0s;
+        }
+
+        input:-webkit-autofill {
+          border: 1px solid var(--border) !important;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .forgot-link { color: var(--text-light); text-decoration: underline; }
+        .forgot-link:hover { color: var(--text-main); }
+        
+        .separator {
+            height: 1px;
+            background: var(--border);
+            margin: 30px 0;
+            position: relative;
+        }
+        .separator span {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-card);
+            padding: 0 10px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .signup-area { text-align: center; }
+        .signup-area p { margin-bottom: 10px; color: var(--text-light); }
+        .signup-btn-secondary {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .signup-btn-secondary:hover { border-color: var(--text-main); }
+
+        .alert {
+            padding: 12px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+        }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+        .footer-bottom {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            width: 100%;
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+  .navbar { position: relative; }
+
+  .hamburger {
+    display: block;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: transform 0.35s ease;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+
+    background-color: var(--bg-card);
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    padding: 0;
+    overflow: hidden;
+
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+
+    transition:
+      max-height 0.45s ease,
+      opacity 0.25s ease,
+      transform 0.35s ease;
+
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+  }
+
+  .nav-links.active {
+    max-height: 300px;
+    padding: 20px 0;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    </style>
+</head>
+<body>
+
+<script>
+function redirectAfterLogin() {
+    const params = new URLSearchParams(window.location.search);
+    const cameFromCommunity =
+        params.get('redirect') === 'community' ||
+        params.get('from') === 'community-bn' ||
+        /community-bn\.html(?:$|[?#])/i.test(document.referrer);
+
+    window.location.href = cameFromCommunity ? 'community-bn.html' : 'index-bn.html';
+}
+</script>
+
+
+
+<header>
+        <div class="container navbar">
+            <div class="brand">
+                <img id="logoImg" src="logo.png" alt="Fretboard Mastery Logo"> 
+                <img id="brandNameImg" class="brand-name-img" src="black_logo.png" alt="Fretboard Mastery">
+            </div>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index-bn.html">Home</a></li>
+                    <li><a href="about-bn.html">আমাদের সম্পর্কে জানুন</a></li>
+                    <li><a href="contact-bn.html">যোগাযোগ সূত্র</a></li>
+                    </ul>
+            </nav>
+
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="login-wrapper">
+                
+                <div class="intro-text">
+                    <h1>আবার স্বাগতম</h1>
+                    <p>যেখান থেকে থেমেছিলেন, সেখান থেকেই আবার শুরু করুন।</p>
+                </div>
+
+                <div class="login-card">
+                    <div id="globalMsg" class="alert"></div>
+
+                    <form id="loginForm" novalidate>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Example - tapan@gmail.com" required>
+                            <span class="error-msg">একটি সঠিক Email Address লিখুন।</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="password" class="form-control" placeholder="আপনার Password লিখুন" required>
+                                <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                            </div>
+                            <span class="error-msg">Password প্রয়োজন।</span>
+                        </div>
+
+                        <div class="form-footer">
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                <input type="checkbox" style="accent-color: var(--primary);"> আমায় মনে রাখো
+                            </label>
+                            <a href="#" class="forgot-link">Password মনে নেই?</a>
+                        </div>
+
+                        <button type="submit" id="loginBtn" class="btn">
+                            <span class="btn-text">লগ ইন</span>
+                            <i class="fas fa-spinner fa-spin" style="display: none; margin-left: 8px;"></i>
+                        </button>
+
+                    </form>
+
+                    <div class="separator">
+                        <span>অথবা</span>
+                    </div>
+
+                    <div class="signup-area">
+                        <p>এখনও কোনো account নেই?</p>
+                        <a href="signup-bn.html" class="signup-btn-secondary">Account তৈরি করুন</a>
+                        <p style="margin-top: 15px; font-size: 0.85rem; color: #888;">
+                            মাত্র ₹9/month-এ আজই শেখা শুরু করুন।
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="brand-name" style="font-size: 1.2rem;">SurCanvas</div>
+                <div class="social-icons" style="display: flex; gap: 20px;">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2027 SurCanvas. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+    apiKey: "AIzaSyADamV7cnVJtmEhzKcJOTfLvHXI49hNdso",
+    authDomain: "fretboard-mastery.firebaseapp.com",
+    projectId: "fretboard-mastery",
+    storageBucket: "fretboard-mastery.firebasestorage.app",
+    messagingSenderId: "102524815260",
+    appId: "1:102524815260:web:23ec49b3437ad232746a59"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  hamburger.classList.toggle('active');
+
+  const icon = hamburger.querySelector('i');
+
+  if (icon.classList.contains('fa-bars')) {
+    icon.classList.remove('fa-bars');
+    icon.classList.add('fa-times');
+  } else {
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+  }
+});
+
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+
+            togglePassword.addEventListener('click', function () {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+
+            const loginForm = document.getElementById('loginForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = loginBtn.querySelector('.btn-text');
+            const btnSpinner = loginBtn.querySelector('.fa-spinner');
+            const globalMsg = document.getElementById('globalMsg');
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                globalMsg.style.display = 'none';
+                globalMsg.className = 'alert';
+                let isValid = true;
+
+                const email = document.getElementById('email');
+                const password = document.getElementById('password');
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailRegex.test(email.value.trim())) {
+                    email.closest('.form-group').classList.add('invalid');
+                    email.classList.add('error');
+                    isValid = false;
+                } else {
+                    email.closest('.form-group').classList.remove('invalid');
+                    email.classList.remove('error');
+                }
+                if (password.value.trim() === "") {
+                    password.closest('.form-group').classList.add('invalid');
+                    password.classList.add('error');
+                    isValid = false;
+                } else {
+                    password.closest('.form-group').classList.remove('invalid');
+                    password.classList.remove('error');
+                }
+
+                if (isValid) {
+                    startLoading();
+
+auth.signInWithEmailAndPassword(email.value, password.value)
+    .then(() => {
+        showGlobalMessage('Login successful! Redirecting...', 'success');
+
+        setTimeout(() => {
+            redirectAfterLogin();
+        }, 1200);
+    })
+    .catch(error => {
+  if (
+    error.code === "auth/user-not-found" ||
+    error.code === "auth/invalid-credential"
+  ) {
+    showGlobalMessage(
+      `আপনার যদি কোনো account না থাকে, তাহলে একটি account তৈরি করুন।`,
+      'error'
+    );
+  } 
+  else if (error.code === "auth/wrong-password") {
+    showGlobalMessage("ভুল password। আবার চেষ্টা করুন।", 'error');
+  } 
+  else {
+    showGlobalMessage("Something went wrong. Please try again.", 'error');
+  }
+})
+                }
+            });
+
+            function startLoading() {
+                loginBtn.disabled = true;
+                btnText.textContent = "Logging in...";
+                btnSpinner.style.display = 'inline-block';
+            }
+
+            function stopLoading() {
+                loginBtn.disabled = false;
+                btnText.textContent = "Log In";
+                btnSpinner.style.display = 'none';
+            }
+
+            function showGlobalMessage(msg, type) {
+                globalMsg.textContent = msg;
+                globalMsg.classList.add(type === 'success' ? 'alert-success' : 'alert-error');
+                globalMsg.style.display = 'block';
+            }
+        });
+    </script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('header');
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    if (scrollY > 80) {
+      header.classList.add('hide');
+    } 
+    else {
+      header.classList.remove('hide');
+    }
+  });
+});
+</script>
+<script>
+function updateLogo() {
+  const logo = document.getElementById("logoImg");
+  const brandName = document.getElementById("brandNameImg");
+  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  if (isDark) {
+    logo.src = "logoW.png";
+    brandName.src = "white_logo.png";
+  } else {
+    logo.src = "logo.png";
+    brandName.src = "black_logo.png";
+  }
+}
+updateLogo();
+window.matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change", updateLogo);
+</script>
+</body>
+</html>

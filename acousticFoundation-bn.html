@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="bn" translate="no" class="notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Content-Language" content="bn">
+    <meta name="description" content="Fretboard Mastery - Lesson Page">
+    <title>১. Guitar-এর Anatomy ও সঠিক Posture | Fretboard Mastery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-body: #f8f9fa; 
+            --bg-card: #ffffff; 
+            --text-main: #333333; 
+            --text-light: #666666; 
+            --primary: #212529; 
+            --accent: #495057; 
+            --border: #e9ecef; 
+            --success: #28a745;
+            
+            --container-width: 1000px;
+            --header-width: 1500px;
+            --radius: 8px;
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            --glow: 0 0 30px rgba(255, 255, 255, 0.03), 0 10px 40px rgba(0, 0, 0, 0.8);
+            --transition: all 0.3s ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+  :root {
+    --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #f1f3f5;
+            --text-light: #adb5bd;
+            --primary: #ffffff;
+            --accent: #ced4da;
+            --border: #2a2a2a;
+            --success: #28a745;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  }
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html.notranslate, body.notranslate { translate: no; }
+        body { top: 0 !important; }
+        html { margin-top: 0 !important; }
+        .goog-te-banner-frame,
+        .goog-te-menu-frame,
+        .goog-te-gadget,
+        #google_translate_element {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        button { cursor: pointer; border: none; background: transparent; font-family: 'Inter', sans-serif; }
+
+        header {
+            background-color: var(--bg-card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: transform 0.35s ease-in-out
+        }
+
+        header.hide {
+          transform: translateY(-120%);
+        }
+
+        .navbar {
+            max-width: var(--header-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .brand img {
+            height: 35px;
+            width: 25px;
+        }
+
+        .brand .brand-name-img {
+            width: 150px;
+            height: 132px;
+            object-fit: contain;
+        }
+
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { font-weight: 500; color: var(--text-light); transition: var(--transition); }
+        .nav-links a:hover { color: var(--text-main); font-weight: 600; }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .hamburger i {
+  transition: transform 0.35s ease, opacity 0.2s ease;
+}
+
+.hamburger.active i {
+  transform: rotate(90deg);
+}
+
+        main {
+            flex-grow: 1;
+            max-width: var(--container-width);
+            margin: 40px auto;
+            margin-top: 40px;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .lesson-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .course-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .lesson-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--glow);
+            background-color: #000;
+            margin-bottom: 20px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+
+        .video-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .btn-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .btn-nav:hover:not(:disabled) {
+            background-color: var(--border);
+            transform: translateY(-2px);
+        }
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .unified-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+
+        .panel-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 18px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        .tab-btn:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .tab-btn.active {
+            color: var(--text-main);
+            border-bottom-color: var(--primary);
+            background-color: var(--bg-card);
+        }
+
+        .tab-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-header {
+            margin-bottom: 25px;
+        }
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background-color: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: var(--text-main);
+            width: 8%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .lesson-list::-webkit-scrollbar { width: 6px; }
+        .lesson-list::-webkit-scrollbar-track { background: transparent; }
+        .lesson-list::-webkit-scrollbar-thumb { background-color: var(--border); border-radius: 10px; }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .lesson-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--border);
+        }
+        .lesson-item.active {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--border);
+        }
+        
+        .lesson-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .lesson-icon {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            width: 24px;
+            text-align: center;
+        }
+        .lesson-item.completed .lesson-icon { color: var(--success); }
+        .lesson-item.active .lesson-icon { color: var(--text-main); }
+        
+        .lesson-name {
+            font-size: 1rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .lesson-item.active .lesson-name { font-weight: 700; }
+        
+        .lesson-duration {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .article-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .article-content h2 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .article-content h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .article-content p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .highlight {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 50px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-container {
+            max-width: var(--header-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.1rem; color: var(--text-main); }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: var(--text-light); transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--text-main); text-decoration: underline; }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { color: var(--text-light); font-size: 1.2rem; transition: var(--transition); }
+        .social-icons a:hover { color: var(--text-main); }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 80px; left: 0; right: 0;
+                background-color: var(--bg-card);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0; gap: 20px;
+                border-bottom: 1px solid var(--border);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+            .nav-links.active {
+                transform: translateY(0);
+                box-shadow: 0 10px 10px rgba(0,0,0,0.5);
+            }
+            .lesson-title { font-size: 1.6rem; }
+            .tab-btn { padding: 15px 10px; font-size: 0.9rem; }
+            .tab-content { padding: 20px 15px; }
+            .lesson-item { padding: 12px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-scale">
+    <header>
+        <div class="container navbar">
+        <div class="brand">
+        <img id="logoImg" src="logo.png" alt="Fretboard Mastery Logo">
+        <img id="brandNameImg" class="brand-name-img" src="black_logo.png" alt="Fretboard Mastery">
+        </div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index-bn.html#courses">Course</a></li>
+                    <li><a href="index-bn.html#why-us">কেন আমরা?</a></li>
+                    <li><a href="community-bn.html">Community</a></li>
+                    <li><a href="contact-bn.html">যোগাযোগ সূত্র</a></li>
+                    <li><a href="#">Dashboard</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <div class="lesson-header">
+            <span class="course-label">Acoustic Foundation</span>
+            <h1 class="lesson-title">১. Guitar-এর Anatomy ও সঠিক Posture</h1>
+        </div>
+
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/pWAP7fIwGnI?enablejsapi=1&controls=1&modestbranding=1&rel=0" 
+                title="Lesson Video" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-nav">
+            <button class="btn-nav" id="prevLessonBtn" disabled>
+                <i class="fas fa-arrow-left"></i> আগের Lesson
+            </button>
+            <button class="btn-nav" id="nextLessonBtn">
+                <span id="nextBtnText">পরের Lesson</span> <i class="fas fa-arrow-right" id="nextBtnIcon"></i>
+            </button>
+        </div>
+
+        <div class="unified-panel">
+            
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-target="pane-lessons">
+                    <i class="fas fa-list-ul"></i> Lessons
+                </button>
+                <button class="tab-btn" data-target="pane-learn">
+                    <i class="fas fa-book-open"></i> শিখুন
+                </button>
+            </div>
+
+            <div class="tab-content active" id="pane-lessons">
+                <div class="progress-header">
+                    <div class="progress-text">
+                        <span>Course-এর অগ্রগতি</span>
+                        <span id="progressText">৬টির মধ্যে ০টি Lesson সম্পন্ন (০%)</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="lesson-list" id="lessonList"></div>
+            </div>
+
+            <div class="tab-content" id="pane-learn">
+                <article class="article-content" id="learnContent">
+                    <h2>Acoustic Foundation-এ স্বাগতম</h2>
+                </article>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>SurCanvas</h4>
+                    <p style="color:var(--text-light); font-size:0.9rem;">
+                        মানসম্মত শিক্ষা এবং সহায়ক Community-এর মাধ্যমে বাংলার Guitar শিক্ষার্থীদের আরও দক্ষ করে তোলা।
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>শিখুন</h4>
+                    <ul>
+                        <li><a href="#">সব Course</a></li>
+                        <li><a href="#">Beginner-এর Guide</a></li>
+                        <li><a href="#">Theory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>আমাদের সম্পর্কে</h4>
+                    <ul>
+                        <li><a href="about-bn.html">আমাদের সম্পর্কে জানুন</a></li>
+                        <li><a href="community-bn.html">Community</a></li>
+                        <li><a href="contact-bn.html">যোগাযোগ সূত্র</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2027 SurCanvas. সর্বস্বত্ব সংরক্ষিত।</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const header = document.querySelector('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', function () {
+        const currentScroll = window.scrollY;
+
+        if (currentScroll > lastScroll && currentScroll > 80) {
+            header.classList.add('hide');
+        } else {
+            header.classList.remove('hide');
+        }
+
+        lastScroll = currentScroll;
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+
+            const icon = hamburger.querySelector('i');
+
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            tabBtns.forEach(function (b) {
+                b.classList.remove('active');
+            });
+
+            tabContents.forEach(function (content) {
+                content.classList.remove('active');
+            });
+
+            btn.classList.add('active');
+
+            const targetId = btn.getAttribute('data-target');
+            const target = document.getElementById(targetId);
+
+            if (target) {
+                target.classList.add('active');
+            }
+        });
+    });
+});
+</script>
+
+<script>
+const lessons = [
+    {
+        title: "Acoustic Foundation-এ স্বাগতম",
+        video: "https://www.youtube.com/embed/pWAP7fIwGnI?enablejsapi=1&controls=1&modestbranding=1&rel=0",
+        duration: "02:15"
+    },
+    {
+        title: "১. Guitar-এর Anatomy ও সঠিক Posture",
+        video: "https://www.youtube.com/embed/pWAP7fIwGnI?enablejsapi=1&controls=1&modestbranding=1&rel=0",
+        duration: "10:35"
+    },
+    {
+        title: "২. আপনার Guitar কীভাবে Tune করবেন",
+        video: "https://www.youtube.com/embed/pWAP7fIwGnI?enablejsapi=1&controls=1&modestbranding=1&rel=0",
+        duration: "08:42"
+    },
+    {
+        title: "৩. আপনার প্রথম তিনটি Chord (E, A, D)",
+        video: "https://www.youtube.com/embed/pWAP7fIwGnI?enablejsapi=1&controls=1&modestbranding=1&rel=0",
+        duration: "15:20"
+    },
+    {
+        title: "৪. Chord Transition আয়ত্ত করা",
+        video: "https://www.youtube.com/embed/pWAP7fIwGnI?enablejsapi=1&controls=1&modestbranding=1&rel=0",
+        duration: "12:10"
+    },
+    {
+        title: "৫. Basic Strumming Pattern",
+        video: "https://www.youtube.com/embed/pWAP7fIwGnI?enablejsapi=1&controls=1&modestbranding=1&rel=0",
+        duration: "18:05"
+    }
+];
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const lessonList = document.getElementById('lessonList');
+    const lessonTitle = document.querySelector('.lesson-title');
+    const videoFrame = document.querySelector('.video-container iframe');
+    const learnContent = document.getElementById('learnContent');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const prevBtn = document.getElementById('prevLessonBtn');
+    const nextBtn = document.getElementById('nextLessonBtn');
+    const nextBtnText = document.getElementById('nextBtnText');
+    const nextBtnIcon = document.getElementById('nextBtnIcon');
+
+    const PROGRESS_KEY = 'fretboardMastery_acousticFoundation_progress';
+
+    let currentLesson = 0;
+
+    let completedLessons = loadProgress();
+
+    function loadProgress() {
+        const emptyProgress = new Array(lessons.length).fill(false);
+
+        try {
+            const saved = localStorage.getItem(PROGRESS_KEY);
+
+            if (!saved) {
+                return emptyProgress;
+            }
+
+            const parsed = JSON.parse(saved);
+
+            if (!Array.isArray(parsed)) {
+                return emptyProgress;
+            }
+
+            for (let i = 0; i < lessons.length; i++) {
+                emptyProgress[i] = parsed[i] === true;
+            }
+
+            return emptyProgress;
+        } catch (error) {
+            return emptyProgress;
+        }
+    }
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(
+                PROGRESS_KEY,
+                JSON.stringify(completedLessons)
+            );
+        } catch (error) {
+        }
+    }
+
+    function getCompletedCount() {
+        return completedLessons.filter(Boolean).length;
+    }
+
+    function renderLessonList() {
+        lessonList.innerHTML = '';
+
+        lessons.forEach(function (lesson, index) {
+            const item = document.createElement('div');
+
+            item.className = 'lesson-item';
+            item.dataset.index = index;
+
+            item.innerHTML =
+                '<div class="lesson-info">' +
+                    '<div class="lesson-icon"><i></i></div>' +
+                    '<span class="lesson-name"></span>' +
+                '</div>' +
+                '<span class="lesson-duration"></span>';
+
+            item.querySelector('.lesson-name').textContent = lesson.title;
+            item.querySelector('.lesson-duration').textContent = lesson.duration;
+
+            item.addEventListener('click', function () {
+                loadLesson(index);
+            });
+
+            lessonList.appendChild(item);
+        });
+    }
+
+    function updateLessonList() {
+        const items = lessonList.querySelectorAll('.lesson-item');
+
+        items.forEach(function (item, index) {
+            const icon = item.querySelector('.lesson-icon i');
+
+            item.classList.remove('active', 'completed');
+
+            if (completedLessons[index]) {
+                item.classList.add('completed');
+                icon.className = 'fas fa-check-circle';
+            } else if (index === currentLesson) {
+                item.classList.add('active');
+                icon.className = 'fas fa-play';
+            } else {
+                icon.className = 'far fa-circle';
+            }
+        });
+    }
+
+    function updateProgress() {
+        const total = lessons.length;
+        const completed = getCompletedCount();
+        const percentage = Math.round((completed / total) * 100);
+
+        progressBar.style.width = percentage + '%';
+
+        progressText.textContent =
+            completed + 'টির মধ্যে ' + total +
+            'টি Lesson সম্পন্ন (' + percentage + '%)';
+    }
+
+    function updateNavigation() {
+        prevBtn.disabled = currentLesson === 0;
+
+        if (currentLesson === lessons.length - 1) {
+            nextBtn.disabled = false;
+            nextBtnText.textContent = 'পরীক্ষা দিন';
+            nextBtnIcon.className = 'fas fa-arrow-right';
+        } else {
+            nextBtn.disabled = false;
+            nextBtnText.textContent = 'পরের Lesson';
+            nextBtnIcon.className = 'fas fa-arrow-right';
+        }
+    }
+
+    function loadLesson(index) {
+        if (index < 0 || index >= lessons.length) {
+            return;
+        }
+
+        currentLesson = index;
+
+        const lesson = lessons[currentLesson];
+
+        lessonTitle.textContent = lesson.title;
+        videoFrame.src = lesson.video;
+
+        learnContent.innerHTML = '';
+
+        const heading = document.createElement('h2');
+        heading.textContent = lesson.title;
+
+        learnContent.appendChild(heading);
+
+        updateLessonList();
+        updateProgress();
+        updateNavigation();
+    }
+
+    prevBtn.addEventListener('click', function () {
+        if (currentLesson > 0) {
+            loadLesson(currentLesson - 1);
+        }
+    });
+
+    nextBtn.addEventListener('click', function () {
+
+        if (currentLesson === lessons.length - 1) {
+
+            completedLessons = new Array(lessons.length).fill(true);
+            saveProgress();
+
+            updateLessonList();
+            updateProgress();
+
+            window.location.href = 'exam1-bn.html';
+            return;
+        }
+
+        completedLessons[currentLesson] = true;
+        saveProgress();
+
+        loadLesson(currentLesson + 1);
+    });
+
+    renderLessonList();
+
+    loadLesson(0);
+});
+</script>
+
+<script>
+function updateLogo() {
+  const logo = document.getElementById("logoImg");
+  const brandName = document.getElementById("brandNameImg");
+  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  if (isDark) {
+    logo.src = "logoW.png";
+    brandName.src = "white_logo.png";
+  } else {
+    logo.src = "logo.png";
+    brandName.src = "black_logo.png";
+  }
+}
+
+updateLogo();
+
+window.matchMedia('(prefers-color-scheme: dark)')
+    .addEventListener('change', updateLogo);
+</script>
+</body>
+</html>
