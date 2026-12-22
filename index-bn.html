@@ -344,11 +344,24 @@
             height: 100%;
             object-fit: cover;
             filter: grayscale(100%);
-            transition: var(--transition);
+            transition: filter 0.38s ease, transform 0.38s ease;
         }
 
-        .course-card:hover .course-image img {
+        @media (hover: hover) and (pointer: fine) {
+            .course-card:hover .course-image img {
+                filter: grayscale(0%);
+            }
+        }
+
+        .course-link.is-opening .course-image img {
             filter: grayscale(0%);
+            transform: scale(1.025);
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .course-card:hover .course-image img {
+                filter: grayscale(0%);
+            }
         }
 
         .course-content {
@@ -1212,94 +1225,27 @@ window.matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change", updateLogo);
 
 document.addEventListener("DOMContentLoaded", () => {
+    // On touch screens, hover is not reliable. Reveal the image colours on
+    // the first tap, then navigate after the short colour transition.
+    const courseLinks = document.querySelectorAll(".course-link");
+    const touchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
-    const portal = document.getElementById("portal-transition");
-    const fretboardLink =
-        document.querySelector('a[href="notefishing-bn.html"], a[href="notefishing.html"]');
+    if (!touchDevice) return;
 
-    if (!portal || !fretboardLink) return;
+    courseLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (link.dataset.opening === "true") return;
 
-    let circle = portal.querySelector(".portal-circle");
+            event.preventDefault();
+            link.dataset.opening = "true";
+            link.classList.add("is-opening");
 
-    if (!circle) {
-        circle = document.createElement("div");
-        circle.className = "portal-circle";
-        portal.appendChild(circle);
-    }
-
-    let lastPointerX = null;
-    let lastPointerY = null;
-
-    const savePointerPosition = (e) => {
-        let point = e;
-
-        if (e.touches && e.touches.length) {
-            point = e.touches[0];
-        } else if (e.changedTouches && e.changedTouches.length) {
-            point = e.changedTouches[0];
-        }
-
-        if (!point || !Number.isFinite(point.clientX) ||
-            !Number.isFinite(point.clientY)) {
-            return;
-        }
-
-        lastPointerX = point.clientX;
-        lastPointerY = point.clientY;
-    };
-
-    const openFretboardPortal = function(e) {
-        e.preventDefault();
-
-        const vv = window.visualViewport;
-
-        const vw = vv ? vv.width : window.innerWidth;
-        const vh = vv ? vv.height : window.innerHeight;
-
-        let x = lastPointerX;
-        let y = lastPointerY;
-
-        if (!Number.isFinite(x) || !Number.isFinite(y)) {
-            const rect = this.getBoundingClientRect();
-            x = rect.left + rect.width / 2;
-            y = rect.top + rect.height / 2;
-        }
-
-
-        const diameter = Math.ceil(Math.hypot(vw, vh) * 2 + 40);
-
-        circle.style.left = `${x}px`;
-        circle.style.top = `${y}px`;
-        circle.style.width = `${diameter}px`;
-        circle.style.height = `${diameter}px`;
-
-        portal.classList.remove("active");
-        circle.style.animation = "none";
-        void circle.offsetWidth;
-        circle.style.animation = "";
-        portal.classList.add("active");
-
-        setTimeout(() => {
-            window.location.href = this.href;
-        }, 850);
-    };
-
-    fretboardLink.addEventListener(
-        "pointerdown",
-        savePointerPosition,
-        { passive: true }
-    );
-
-    fretboardLink.addEventListener(
-        "touchstart",
-        savePointerPosition,
-        { passive: true }
-    );
-
-    fretboardLink.addEventListener("click", openFretboardPortal);
-
+            window.setTimeout(() => {
+                window.location.href = link.href;
+            }, 400);
+        });
+    });
 });
-
 
 window.addEventListener("pageshow", function(event) {
 
